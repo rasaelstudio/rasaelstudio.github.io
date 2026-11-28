@@ -949,7 +949,7 @@ function initScratch() {
     for (let i = 3; i < data.length; i += 4 * 23) { all++; if (data[i] < 40) n++; }
     return n / all;
   };
-  cv.addEventListener('pointerdown', e => { if (scratch.done) return; cv.setPointerCapture(e.pointerId); last = pt(e); c.beginPath(); c.arc(last[0], last[1], 23, 0, 7); c.fill(); });
+  cv.addEventListener('pointerdown', e => { if (scratch.done) return; try { cv.setPointerCapture(e.pointerId); } catch {} last = pt(e); c.beginPath(); c.arc(last[0], last[1], 23, 0, 7); c.fill(); });
   cv.addEventListener('pointermove', e => {
     if (!last || scratch.done) return;
     const p = pt(e); c.beginPath(); c.moveTo(last[0], last[1]); c.lineTo(p[0], p[1]); c.stroke();
