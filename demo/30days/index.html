@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>٣٠ يوم حب</title>
+<meta property="og:title" content="٣٠ يوم حب… إلك 💌">
+<meta property="og:description" content="كل يوم بينفتح شي جديد… افتحيها">
+<meta name="theme-color" content="#2A0D16">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --wine: #2A0D16; --wine2: #4a1626; --cream: #FBF1E6; --paper: #FFF8EF; --line: #E8D4C2;
+    --pink: #F07C8C; --rose: #C8394F; --gold: #D9A55B; --muted: #8a6a70; --ink: #2A0D16;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--cream); color: var(--ink); font: 400 16px/1.75 "IBM Plex Sans Arabic", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  body.locked { overflow: hidden; }
+  h1, h2, h3, .display { font-family: "El Messiri", serif; font-weight: 700; line-height: 1.3; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+  /* ---------- Intro ---------- */
+  #intro { position: fixed; inset: 0; z-index: 50; background: radial-gradient(120% 80% at 50% 0%, var(--wine2), var(--wine) 65%); color: var(--cream); display: grid; place-items: center; text-align: center; padding: 24px; transition: opacity .9s ease, visibility .9s; }
+  #intro.gone { opacity: 0; visibility: hidden; }
+  #intro .num { font-family: "El Messiri", serif; font-weight: 700; font-size: clamp(110px, 38vw, 170px); line-height: 1; color: var(--pink); text-shadow: 0 10px 40px rgba(240,124,140,.35); }
+  #intro h1 { font-size: clamp(34px, 10vw, 46px); margin-top: 4px; }
+  #intro p { color: #e8cfd3; margin: 14px auto 34px; max-width: 300px; }
+  #intro .to { display: inline-block; margin-bottom: 18px; color: var(--gold); font-weight: 700; letter-spacing: .3px; }
+  #startBtn { background: var(--pink); color: var(--wine); font-weight: 700; padding: 14px 38px; border-radius: 999px; font-size: 18px; box-shadow: 0 14px 30px -12px rgba(240,124,140,.7); animation: breathe 2.4s ease-in-out infinite; }
+  @keyframes breathe { 50% { transform: scale(1.05); } }
+  .hearts i { position: absolute; bottom: -30px; color: var(--pink); opacity: .35; animation: rise linear infinite; font-style: normal; }
+  @keyframes rise { to { transform: translateY(-115vh) rotate(25deg); opacity: 0; } }
+
+  /* ---------- Calendar ---------- */
+  .wrap { max-width: 460px; margin: 0 auto; padding: 28px 16px 40px; }
+  header.top { text-align: center; padding-top: 8px; }
+  header.top .kick { color: var(--rose); font-weight: 700; font-size: 14px; }
+  header.top h2 { font-size: 34px; margin: 2px 0 2px; }
+  header.top .from { color: var(--muted); font-size: 15px; }
+  .prog { margin: 22px 4px 8px; }
+  .prog .bar { height: 10px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .prog .bar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--pink), var(--rose)); border-radius: 99px; transition: width 1.2s cubic-bezier(.2,.8,.2,1); }
+  .prog .row { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); margin-top: 8px; }
+  .prog .row b { color: var(--ink); }
+  .next { margin: 10px auto 22px; text-align: center; font-size: 14px; color: var(--muted); }
+  .next b { font-variant-numeric: tabular-nums; color: var(--rose); font-weight: 700; }
+
+  #grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .day { position: relative; aspect-ratio: 1 / 1.08; border-radius: 14px; background: var(--paper); border: 1px solid var(--line); display: grid; place-items: center; overflow: hidden; box-shadow: 0 6px 14px -10px rgba(42,13,22,.35); transition: transform .25s ease; }
+  .day:active { transform: scale(.94); }
+  .day::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 46%; opacity: .5 !important; background: linear-gradient(to bottom right, transparent 49.4%, var(--line) 50%, transparent 50.6%), linear-gradient(to bottom left, transparent 49.4%, var(--line) 50%, transparent 50.6%); opacity: .9; }
+  .day .n { position: relative; font-family: "El Messiri", serif; font-weight: 700; font-size: 24px; line-height: 1; margin-top: 10%; }
+  .day .seal { position: absolute; top: 5px; left: 5px; width: 18px; height: 18px; border-radius: 50%; z-index: 1; background: var(--rose); display: grid; place-items: center; box-shadow: 0 2px 4px rgba(0,0,0,.2); }
+  .day .seal svg { width: 10px; height: 10px; fill: #fff; }
+  .day.locked { background: #efe3d6; color: #b39aa0; box-shadow: none; }
+  .day.locked .seal { background: #cdb8ad; }
+  .day.seen { background: #fde8ea; border-color: #f4c2c9; }
+  .day.seen .seal { background: var(--pink); }
+  .day.today { border: 2px solid var(--rose); animation: glow 1.8s ease-in-out infinite; }
+  .day.today::after { content: "اليوم"; position: absolute; bottom: 4px; font-size: 10.5px; font-weight: 700; color: var(--rose); }
+  @keyframes glow { 50% { box-shadow: 0 0 0 5px rgba(200,57,79,.18), 0 8px 18px -8px rgba(200,57,79,.6); } }
+  .day.last { background: linear-gradient(160deg, #fff4df, #f6dcb4); border-color: var(--gold); }
+  .day.last .seal { background: var(--gold); }
+  .day.last.locked { filter: saturate(.55); }
+
+  .toast { position: fixed; left: 50%; bottom: 96px; transform: translate(-50%, 20px); background: var(--wine); color: var(--cream); padding: 11px 18px; border-radius: 14px; font-size: 14.5px; opacity: 0; pointer-events: none; transition: .35s ease; z-index: 70; width: max-content; max-width: 88vw; text-align: center; }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- Day card ---------- */
+  #modal { position: fixed; inset: 0; z-index: 60; background: rgba(42,13,22,.62); backdrop-filter: blur(4px); display: grid; place-items: center; padding: 22px; opacity: 0; visibility: hidden; transition: .35s ease; }
+  #modal.on { opacity: 1; visibility: visible; }
+  .card { position: relative; width: min(100%, 380px); background: var(--paper); border-radius: 22px; padding: 30px 24px 24px; text-align: center; box-shadow: 0 30px 60px -20px rgba(0,0,0,.5); transform: translateY(30px) scale(.9) rotate(-2deg); transition: transform .55s cubic-bezier(.2,1.3,.4,1); background-image: repeating-linear-gradient(to bottom, transparent 0 33px, rgba(232,212,194,.55) 33px 34px); }
+  #modal.on .card { transform: none; }
+  .card .dn { display: inline-block; background: var(--rose); color: #fff; font-weight: 700; font-size: 13px; padding: 3px 14px; border-radius: 99px; }
+  .card h3 { font-size: 26px; margin: 12px 0 8px; }
+  .card .txt { font-size: 18px; line-height: 2; min-height: 70px; }
+  .card .txt .w { opacity: 0; display: inline-block; transform: translateY(6px); transition: .35s ease; }
+  .card .txt .w.in { opacity: 1; transform: none; }
+  .card .sign { margin-top: 14px; color: var(--muted); font-size: 14px; }
+  .card .x { position: absolute; top: 12px; left: 12px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: var(--muted); }
+  .card .x svg { width: 18px; height: 18px; }
+  .card .go { margin-top: 18px; background: var(--gold); color: var(--wine); font-weight: 700; padding: 12px 26px; border-radius: 99px; display: none; }
+  .card.final .go { display: inline-block; }
+
+  /* ---------- Final letter ---------- */
+  #final { display: none; background: var(--wine); color: var(--cream); padding: 56px 18px 60px; }
+  #final.on { display: block; }
+  #final .inner { max-width: 440px; margin: 0 auto; }
+  #final .kick { text-align: center; color: var(--gold); font-weight: 700; font-size: 14px; }
+  #final h2 { text-align: center; font-size: 32px; margin: 4px 0 24px; }
+  .letter { background: var(--paper); color: var(--ink); border-radius: 18px; padding: 28px 22px; background-image: repeating-linear-gradient(to bottom, transparent 0 33px, rgba(232,212,194,.6) 33px 34px); }
+  .letter .greet { font-family: "El Messiri", serif; font-weight: 700; font-size: 24px; margin-bottom: 8px; }
+  .letter p { font-size: 17px; line-height: 2; margin-bottom: 10px; }
+  .letter .w { opacity: 0; transition: opacity .4s ease; } .letter .w.in { opacity: 1; }
+  .letter .sig { margin-top: 14px; text-align: left; color: var(--muted); }
+  .letter .sig b { display: block; font-family: "El Messiri", serif; font-size: 22px; color: var(--rose); }
+  .count { text-align: center; margin: 34px 0 10px; }
+  .count .big { font-family: "El Messiri", serif; font-size: 64px; font-weight: 700; color: var(--pink); line-height: 1.1; }
+  .count small { display: block; color: #e3c6cc; }
+  .end { text-align: center; margin-top: 30px; }
+  .end h3 { font-size: 26px; margin-bottom: 18px; }
+  #bigHeart { width: 92px; height: 92px; display: grid; place-items: center; margin: 0 auto; border-radius: 50%; background: rgba(240,124,140,.12); transition: transform .2s; }
+  #bigHeart:active { transform: scale(.9); }
+  #bigHeart svg { width: 54px; height: 54px; fill: var(--pink); }
+  #heartReply { min-height: 28px; margin: 10px 0 18px; color: var(--gold); font-weight: 700; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; background: var(--pink); color: var(--wine); font-weight: 700; padding: 13px 26px; border-radius: 99px; text-decoration: none; }
+  .credit { text-align: center; font-size: 12.5px; color: #b8959c; margin-top: 34px; }
+  .credit a { color: var(--pink); text-decoration: none; }
+  .fly { position: fixed; pointer-events: none; z-index: 80; font-size: 26px; animation: fly 1.6s ease-out forwards; }
+  @keyframes fly { to { transform: translate(var(--dx), -320px) scale(1.4); opacity: 0; } }
+
+  /* ---------- Demo bar (demo link only) ---------- */
+  #demoBar { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 40; background: var(--wine); color: var(--cream); border-radius: 99px; padding: 6px 8px; display: none; align-items: center; gap: 8px; box-shadow: 0 12px 30px -10px rgba(0,0,0,.5); font-size: 14px; white-space: nowrap; }
+  #demoBar.on { display: flex; }
+  #demoBar button { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.12); font-size: 20px; line-height: 1; }
+  #demoBar b { min-width: 88px; text-align: center; direction: rtl; }
+  #musicBtn { position: fixed; top: 14px; left: 14px; z-index: 45; width: 42px; height: 42px; border-radius: 50%; background: var(--wine); color: var(--cream); display: none; place-items: center; box-shadow: 0 8px 18px -8px rgba(0,0,0,.5); }
+  #musicBtn svg { width: 20px; height: 20px; }
+  @media (prefers-reduced-motion: reduce) { .day.today, #startBtn { animation: none; } }
+</style>
+</head>
+<body class="locked">
+
+<div id="intro">
+  <div class="hearts" id="hearts"></div>
+  <div>
+    <span class="to" id="introTo"></span>
+    <div class="num">٣٠</div>
+    <h1>يوم حب</h1>
+    <p id="introLine"></p>
+    <button id="startBtn" type="button"></button>
+  </div>
+</div>
+
+<button id="musicBtn" type="button" aria-label="موسيقى"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></button>
+
+<main class="wrap">
+  <header class="top">
+    <div class="kick">٣٠ يوم حب</div>
+    <h2 id="calTitle"></h2>
+    <div class="from" id="calFrom"></div>
+  </header>
+  <div class="prog">
+    <div class="bar"><span id="progBar"></span></div>
+    <div class="row"><span id="progTxt"></span><span id="progLeft"></span></div>
+  </div>
+  <div class="next" id="nextLine"></div>
+  <div id="grid"></div>
+</main>
+
+<section id="final">
+  <div class="inner">
+    <div class="kick">اليوم ٣٠</div>
+    <h2>الرسالة الأخيرة</h2>
+    <div class="letter">
+      <div class="greet" id="fGreet"></div>
+      <div id="fBody"></div>
+      <div class="sig"><span id="fSignoff"></span><b id="fFrom"></b></div>
+    </div>
+    <div class="count" id="countBox">
+      <small id="countTop"></small>
+      <div class="big" id="countDays"></div>
+      <small>يوم سوا… ولسّا العدّ مكمّل</small>
+    </div>
+    <div class="end">
+      <h3 id="fClosing"></h3>
+      <button id="bigHeart" type="button" aria-label="قلب"><svg viewBox="0 0 32 30"><path d="M16 29S2 20.2 2 10.6C2 5.8 5.8 2 10.4 2c2.6 0 4.6 1.2 5.6 3 1-1.8 3-3 5.6-3C26.2 2 30 5.8 30 10.6 30 20.2 16 29 16 29z"/></svg></button>
+      <div id="heartReply"></div>
+      <a class="btn" id="replyBtn" target="_blank" rel="noopener"></a>
+    </div>
+    <p class="credit">صُمّمت بواسطة <a href="https://instagram.com/rasael.studio" target="_blank" rel="noopener">@rasael.studio</a></p>
+  </div>
+</section>
+
+<div id="modal" role="dialog" aria-modal="true">
+  <div class="card" id="card">
+    <button class="x" id="dayClose" type="button" aria-label="سكّر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <span class="dn" id="cDay"></span>
+    <h3 id="cTitle"></h3>
+    <div class="txt" id="cText"></div>
+    <div class="sign" id="cSign"></div>
+    <button class="go" id="cGo" type="button"></button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div id="demoBar" dir="ltr"><button id="dPrev" type="button" aria-label="اليوم اللي قبل">−</button><b id="dLbl"></b><button id="dNext" type="button" aria-label="اليوم اللي بعد">+</button></div>
+
+<script>
+/* ============================================================
+   EDIT THIS PER CLIENT — everything on the page comes from here
+   ============================================================ */
+const DAYS = {
+  to: 'نور',
+  from: 'يوسف',
+  forHim: false,                 // true = the texts speak to a man
+  start: '2026-12-03',           // day 1 opens on this date (00:00 her time); one new day every midnight
+  demo: true,                    // true = shows the day switcher (demo link only); false for clients
+  messages: [
+    { t: 'أول يوم', m: 'من اليوم ولـ٣٠ يوم، كل يوم في شي صغير منّي بيستناكي هون. تعي كل يوم… وشوفي قديش بحبك.' },
+    { t: 'ضحكتك', m: 'إذا بدي إختار صوت واحد إسمعو لآخر عمري، بختار ضحكتك. بلا تفكير.' },
+    { t: 'سرّ صغير', m: 'كل ما يرن تلفوني بتمنّى تكوني إنتِ. وأغلب الأوقات بتكوني إنتِ.' },
+    { t: 'وعد', m: 'بوعدك ما خلّيكي تنامي زعلانة. ولا مرة.' },
+    { t: 'مهمة اليوم', m: 'ابعتيلي صورة لأحلى شي شفتيه اليوم… وإذا ما لقيتي شي، ابعتيلي صورتك.' },
+    { t: 'أول مرة', m: 'لسّا متذكّر أول مرة شفتك… كيف الوقت وقف، وكيف ما عرفت شو بدي قول.' },
+    { t: 'ليش إنتِ؟', m: 'لأنك بتفهميني من نظرة، حتى لما أنا ما بفهم حالي.' },
+    { t: 'أسبوع', m: 'صار في أسبوع… وإذا عم تتساءلي: إي، بحبك أكتر من أول يوم.' },
+    { t: 'تخيّلي', m: 'نحنا الاتنين، قهوة الصبح، وما في شي مستعجلين عليه. هيك بحلم كل يوم.' },
+    { t: 'عيونك', m: 'في ناس بتحكي بتمّها… وإنتِ بتحكي بعيونك. وأنا بفهم كل كلمة.' },
+    { t: 'شكراً', m: 'شكراً لأنك صبرتي عليّ بالأيام الصعبة. ما بنسالك ياها.' },
+    { t: 'سؤال', m: 'شو أكتر شي بتحبيه فيّ؟ ردّي عليّ… بدي إسمعها منك.' },
+    { t: 'نص الطريق تقريباً', m: 'كل يوم بفتح هالصفحة قبلك، لشوف إذا فتحتيها. إي، أنا هيك 😅' },
+    { t: 'وعد تاني', m: 'بوعدك ضل إسمعك للآخر، حتى بالحكي اللي إنتِ بتقولي عنو "ولا شي".' },
+    { t: 'نص الشهر', m: '١٥ يوم… ولسّا عندي كتير حكي ما قلتلك ياه. استني.' },
+    { t: 'صوتك', m: 'إذا كان يومي صعب، بكفّيني دقيقة بسمع فيها صوتك وبيرجع كل شي حلو.' },
+    { t: 'مهمة اليوم', m: 'اكتبيلي كلمة وحدة بتوصفيني فيها. وحدة بس!' },
+    { t: 'أمان', m: 'معك بحس إني ببيتي، حتى لو كنا بآخر الدنيا.' },
+    { t: 'ذكرى', m: 'تذكّري أحلى يوم قضيناه سوا… أنا متأكد إنك عم تبتسمي هلأ.' },
+    { t: 'ليش إنتِ؟', m: 'لأنك أحنّ قلب عرفتو، ولأنك بتعطي بلا ما تحسبي.' },
+    { t: 'حلم', m: 'عندي حلم صغير: نسافر سوا لمكان ما بيعرفنا فيه حدا… ونضل نضحك.' },
+    { t: 'اعتراف', m: 'أوقات بغار. بس لأنك أغلى شي عندي، مش لأني ما بوثق فيكي.' },
+    { t: 'وعد تالت', m: 'بوعدك كون أول واحد بيصفّقلك بكل نجاح، وأول واحد جنبك بكل وقعة.' },
+    { t: 'مهمة اليوم', m: 'سكّري عيونك ١٠ ثواني وفكّري فيّ… أنا كمان عم فكّر فيكي هلأ.' },
+    { t: 'تفاصيلك', m: 'بحب الأشيا الصغيرة فيكي اللي إنتِ ما بتنتبهيلها. أنا بنتبهلها كلها.' },
+    { t: 'لو', m: 'لو رجع فيني الزمن، كنت رح إختارك من جديد. وكل مرة.' },
+    { t: 'قريباً', m: 'ضل ٤ أيام… وفي رسالة أخيرة عم تستناكي. لا تفتحي شي قبل وقتو 😉' },
+    { t: 'سرّ تاني', m: 'إسمك محفوظ عندي بطريقة ما بقولك ياها. يمكن يوم من الأيام بفرجيكي.' },
+    { t: 'بكرا', m: 'بكرا آخر يوم… جهّزي حالك، وعلّي الصوت.' },
+    { t: 'اليوم الأخير', m: 'وصلنا لآخر يوم… بس هاد مش آخر شي. افتحي رسالتك الأخيرة 🤍' }
+  ],
+  letter: {
+    greeting: 'حبيبتي نور،',
+    body: [
+      '٣٠ يوم وأنا عم إكتبلك كل يوم شي صغير… واليوم بدي قلك الشي الكبير.',
+      'إنتِ مش بس حبيبتي، إنتِ أحلى صدفة صارت بحياتي، وأحلى قرار رح ضل إختارو كل يوم.',
+      'ما بعرف شو مخبّيلنا بكرا، بس بعرف إني بدي ياكي إنتِ بكل بكرا جاي.'
+    ],
+    signoff: 'حبيبك للأبد،'
+  },
+  metDate: '2023-03-12',         // the day they met (counter on the last page); empty = no counter
+  closing: 'بحبك… وهاد مش آخر شهر',
+  heartReply: 'وأنا بحبك أكتر 🤍',
+  whatsapp: '963900000000',      // sender's number: the reply button opens a chat with him
+  music: ''                      // e.g. 'music.mp3' next to this file; empty = no music button
+};
+/* ============================================================ */
+
+const LOCALE = 'ar-SY-u-nu-arab';
+const num = (n, pad = 1) => new Intl.NumberFormat(LOCALE, { minimumIntegerDigits: pad, useGrouping: false }).format(n);
+const $ = id => document.getElementById(id);
+const H = DAYS.forHim;
+const g = (f, m) => H ? m : f;               // feminine / masculine wording
+const TOTAL = DAYS.messages.length;
+const HEART = '<svg viewBox="0 0 32 30"><path d="M16 29S2 20.2 2 10.6C2 5.8 5.8 2 10.4 2c2.6 0 4.6 1.2 5.6 3 1-1.8 3-3 5.6-3C26.2 2 30 5.8 30 10.6 30 20.2 16 29 16 29z"/></svg>';
+const LOCK = '<svg viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 0 1 10 0v2h1v11H6V10zm2 0h6V8a3 3 0 0 0-6 0z"/></svg>';
+
+/* ---------- storage (opened days are remembered on her phone) ---------- */
+const KEY = 'rasael30:' + location.pathname;
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
+const save = a => { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch {} };
+let seen = new Set(load());
+
+/* ---------- which day is it ---------- */
+const startAt = new Date(DAYS.start + 'T00:00:00');
+const qDay = +new URLSearchParams(location.search).get('day');
+function realDay() {
+  const now = new Date(); const mid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return Math.floor((mid - startAt) / 864e5) + 1;
+}
+let today = qDay > 0 ? Math.min(qDay, TOTAL) : Math.max(0, Math.min(realDay(), TOTAL));
+if (DAYS.demo && !qDay) today = Math.max(today, 7);   // the demo opens on day 7 so people see how it works
+
+/* ---------- fill texts ---------- */
+document.title = `٣٠ يوم حب… لـ${DAYS.to}`;
+$('introTo').textContent = `لـ${DAYS.to}، من ${DAYS.from}`;
+$('introLine').textContent = g('كل يوم بينفتح شي جديد منّي إلك… لمدة ٣٠ يوم.', 'كل يوم بينفتح شي جديد منّي إلك… لمدة ٣٠ يوم.');
+$('startBtn').textContent = g('يلا افتحي', 'يلا افتح');
+$('calTitle').textContent = `لـ${DAYS.to}`;
+$('calFrom').textContent = `من ${DAYS.from}، كل يوم شي جديد`;
+$('fGreet').textContent = DAYS.letter.greeting;
+$('fSignoff').textContent = DAYS.letter.signoff;
+$('fFrom').textContent = DAYS.from;
+$('fClosing').textContent = DAYS.closing;
+$('cSign').textContent = '— ' + DAYS.from;
+$('replyBtn').textContent = g('ردّي على الرسالة', 'ردّ على الرسالة');
+$('replyBtn').href = `https://wa.me/${DAYS.whatsapp}?text=${encodeURIComponent(`وصلتني الـ٣٠ يوم يا ${DAYS.from} 💌\n`)}`;
+if (!DAYS.whatsapp) $('replyBtn').style.display = 'none';
+$('fBody').innerHTML = DAYS.letter.body.map(p => `<p>${p.split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ')}</p>`).join('');
+if (DAYS.metDate) {
+  const d = Math.floor((Date.now() - new Date(DAYS.metDate + 'T00:00:00')) / 864e5);
+  $('countDays').textContent = num(d);
+  $('countTop').textContent = 'من ' + new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(DAYS.metDate + 'T00:00:00'));
+} else $('countBox').style.display = 'none';
+
+/* floating hearts on the intro */
+for (let i = 0; i < 14; i++) { const h = document.createElement('i'); h.textContent = '♥'; h.style.left = (i * 7.3 % 100) + '%'; h.style.fontSize = (14 + (i * 5) % 18) + 'px'; h.style.animationDuration = (9 + (i * 3) % 8) + 's'; h.style.animationDelay = (-i * 1.3) + 's'; $('hearts').appendChild(h); }
+
+/* ---------- grid ---------- */
+function render() {
+  $('grid').innerHTML = DAYS.messages.map((_, i) => {
+    const n = i + 1, open = n <= today;
+    const cls = ['day', open ? (seen.has(n) ? 'seen' : '') : 'locked', n === today ? 'today' : '', n === TOTAL ? 'last' : ''].join(' ');
+    return `<button class="${cls}" data-n="${n}" type="button" aria-label="اليوم ${num(n)}"><span class="seal">${open ? HEART : LOCK}</span><span class="n">${num(n)}</span></button>`;
+  }).join('');
+  const done = Math.min(today, TOTAL);
+  $('progBar').style.width = (done / TOTAL * 100) + '%';
+  $('progTxt').innerHTML = today ? `اليوم <b>${num(today)}</b> من ${num(TOTAL)}` : 'لسّا ما بلّشنا';
+  $('progLeft').textContent = today >= TOTAL ? g('كلّن صاروا إلك', 'كلّن صاروا إلك') : `ضل ${num(TOTAL - today)} يوم`;
+  $('dLbl').textContent = `اليوم ${num(today)}`;
+  if (seen.has(TOTAL) && today >= TOTAL) showFinal(false);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.day'); if (!b) return;
+  const n = +b.dataset.n;
+  if (n > today) {
+    const left = n - today;
+    toast(left === 1 ? g('هاد بينفتح بكرا… الصبر حلو 😉', 'هاد بينفتح بكرا… الصبر حلو 😉') : `هاد بينفتح بعد ${left === 2 ? 'يومين' : num(left) + (left <= 10 ? ' أيام' : ' يوم')}… الصبر حلو 😉`);
+    return;
+  }
+  openDay(n);
+});
+
+/* ---------- countdown to the next day ---------- */
+function tick() {
+  if (today >= TOTAL) { $('nextLine').textContent = g('فتحتي كل الأيام… الرسالة الأخيرة إلك 🤍', 'فتحت كل الأيام… الرسالة الأخيرة إلك 🤍'); return; }
+  const now = new Date(); const nxt = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  const s = Math.max(0, Math.floor((nxt - now) / 1000));
+  $('nextLine').innerHTML = `اليوم الجاي بينفتح بعد <b dir="ltr" style="unicode-bidi:isolate">${num(Math.floor(s / 3600), 2)}:${num(Math.floor(s / 60) % 60, 2)}:${num(s % 60, 2)}</b>`;
+  if (!qDay && !DAYS.demo && realDay() > today) { today = Math.min(realDay(), TOTAL); render(); }
+}
+tick(); setInterval(tick, 1000);
+
+/* ---------- day card ---------- */
+let typing;
+function openDay(n) {
+  const d = DAYS.messages[n - 1];
+  $('cDay').textContent = `اليوم ${num(n)}`;
+  $('cTitle').textContent = d.t;
+  $('cText').innerHTML = d.m.split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
+  $('card').classList.toggle('final', n === TOTAL);
+  $('cGo').textContent = g('افتحي الرسالة الأخيرة', 'افتح الرسالة الأخيرة');
+  $('modal').classList.add('on');
+  const ws = [...$('cText').querySelectorAll('.w')]; let k = 0;
+  clearInterval(typing);
+  setTimeout(() => { typing = setInterval(() => { if (k >= ws.length) return clearInterval(typing); ws[k++].classList.add('in'); }, 110); }, 450);
+  seen.add(n); save([...seen]);
+  const b = document.querySelector(`.day[data-n="${n}"]`); if (b) { b.classList.add('seen'); }
+}
+function closeDay() { $('modal').classList.remove('on'); clearInterval(typing); }
+$('dayClose').onclick = closeDay;
+$('modal').addEventListener('click', e => { if (e.target === $('modal')) closeDay(); });
+$('cGo').onclick = () => { closeDay(); showFinal(true); };
+
+function showFinal(scroll) {
+  const f = $('final'); const first = !f.classList.contains('on');
+  f.classList.add('on');
+  if (scroll) setTimeout(() => f.scrollIntoView({ behavior: 'smooth' }), 250);
+  if (first) {
+    const ws = [...f.querySelectorAll('.letter .w')]; let k = 0;
+    const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); const t = setInterval(() => { if (k >= ws.length) return clearInterval(t); ws[k++].classList.add('in'); }, 120); } }, { threshold: .25 });
+    io.observe(f.querySelector('.letter'));
+  }
+}
+
+/* ---------- ending ---------- */
+let hearts = 0;
+$('bigHeart').onclick = () => {
+  hearts++;
+  const r = $('bigHeart').getBoundingClientRect();
+  for (let i = 0; i < 5; i++) { const s = document.createElement('span'); s.className = 'fly'; s.textContent = '❤️'; s.style.left = (r.left + r.width / 2 - 13) + 'px'; s.style.top = (r.top + 10) + 'px'; s.style.setProperty('--dx', ((i - 2) * 38) + 'px'); s.style.animationDelay = (i * .08) + 's'; document.body.appendChild(s); setTimeout(() => s.remove(), 2000); }
+  $('heartReply').textContent = hearts > 1 ? DAYS.heartReply : '';
+};
+
+/* ---------- toast ---------- */
+let tt;
+function toast(s) { $('toast').textContent = s; $('toast').classList.add('on'); clearTimeout(tt); tt = setTimeout(() => $('toast').classList.remove('on'), 2400); }
+
+/* ---------- music ---------- */
+let audio;
+if (DAYS.music) {
+  audio = new Audio(DAYS.music); audio.loop = true;
+  $('musicBtn').style.display = 'grid';
+  $('musicBtn').onclick = () => audio.paused ? audio.play() : audio.pause();
+}
+
+/* ---------- start ---------- */
+$('startBtn').onclick = () => {
+  $('intro').classList.add('gone'); document.body.classList.remove('locked');
+  if (audio) audio.play().catch(() => {});
+  setTimeout(() => { if (!seen.has(today) && today > 0) openDay(today); }, 900);   // today's envelope opens by itself
+};
+
+/* ---------- demo switcher ---------- */
+if (DAYS.demo) {
+  $('demoBar').classList.add('on');
+  $('dPrev').onclick = () => { today = Math.max(1, today - 1); render(); tick(); };
+  $('dNext').onclick = () => { today = Math.min(TOTAL, today + 1); render(); tick(); if (today === TOTAL) toast('هلأ فيكي تفتحي اليوم الأخير 🤍'); };
+}
+render();
+</script>
+</body>
+</html>
