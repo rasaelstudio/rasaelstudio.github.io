@@ -63,7 +63,7 @@
   .cards { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
   .card { background: #fff; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 20px 40px -32px rgba(86,26,39,.5); }
   .card .shot { position: relative; height: 300px; overflow: hidden; display: flex; justify-content: center; align-items: flex-start; padding-top: 26px; }
-  .card .shot.w { background: #10241C; } .card .shot.l { background: #4A1622; } .card .shot.p { background: #17142B; } .card .shot.b { background: #FCE9D6; } .card .shot.r { background: #F1E3CF; } .card .shot.e { background: #0B0F1E; } .card .shot.c { background: #2E1C12; } .card .shot.s { background: #26324A; } .card .shot.g { background: radial-gradient(ellipse at 50% 40%, #4A1B28, #2A1018); } .card .shot.x { background: radial-gradient(ellipse at 50% 30%, #4A1B5E, #1C0A27); }
+  .card .shot.w { background: #10241C; } .card .shot.l { background: #4A1622; } .card .shot.p { background: #17142B; } .card .shot.b { background: #FCE9D6; } .card .shot.r { background: #F1E3CF; } .card .shot.e { background: #0B0F1E; } .card .shot.c { background: #2E1C12; } .card .shot.s { background: #26324A; } .card .shot.g { background: radial-gradient(ellipse at 50% 40%, #4A1B28, #2A1018); } .card .shot.x { background: radial-gradient(ellipse at 50% 30%, #4A1B5E, #1C0A27); } .card .shot.d { background: radial-gradient(ellipse at 50% 30%, #F6E2D4, #E9C9B4); }
   .card h3 .new { display: inline-block; vertical-align: middle; margin-inline-start: 6px; padding: 2px 10px 4px; border-radius: 999px; background: var(--pink); color: #fff; font-size: 13px; }
   .card .shot .phone { width: 200px; transform: none; }
   .card .body { padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
@@ -218,6 +218,7 @@
       <div class="sec-head rv"><h2>الأسعار</h2><p>بالليرة السورية الجديدة، وبتدفع بعد ما تشوف التصميم بأول نسخة</p></div>
       <div class="tabs rv" role="tablist">
         <button role="tab" aria-selected="true" data-tab="gift">رسالة حب</button>
+        <button role="tab" aria-selected="false" data-tab="days">٣٠ يوم حب</button>
         <button role="tab" aria-selected="false" data-tab="wrapped">ملخّص حبّنا</button>
         <button role="tab" aria-selected="false" data-tab="wedding">دعوات أعراس</button>
       </div>
@@ -232,9 +233,18 @@
       <div class="sec-head rv"><h2>وكمان مناسبات تانية</h2><p>افتح المثال من موبايلك وجرّبه متل ما رح يوصل للي بتحبّه</p></div>
       <div class="cards">
         <article class="card rv">
+          <div class="shot d"><div class="phone"><img src="assets/days-closed.jpg" alt="٣٠ يوم حب: تقويم فيه ٣٠ ظرف، كل يوم بينفتح واحد"></div></div>
+          <div class="body">
+            <h3>٣٠ يوم حب <span class="new">جديد</span></h3>
+            <p>رابط واحد، و٣٠ رسالة: كل يوم بنص الليل بتنفتحلها رسالة جديدة منك، والباقي بيضل مقفول لبكرا… وباليوم ٣٠ بتنفتح رسالة الحب الكاملة</p>
+            <div class="chips"><span>رسالة كل يوم</span><span>عدّ تنازلي لليوم الجاي</span><span>رسالة أخيرة كاملة</span><span>منكتبهن عنك</span></div>
+            <div class="foot"><span class="from">السعر<b data-from="days"></b></span><a class="btn" href="demo/30days/">جرّب المثال</a></div>
+          </div>
+        </article>
+        <article class="card rv">
           <div class="shot x"><div class="phone"><img src="assets/wrapped-closed.jpg" alt="ملخّص حبّنا: ستوري بصورتهم وعنوان ملخّص حبّنا"></div></div>
           <div class="body">
-            <h3>ملخّص حبّنا <span class="new">جديد</span></h3>
+            <h3>ملخّص حبّنا</h3>
             <p>ستوري متل ستوري الإنستا، بس كلها عنكن: السما الحقيقية ليلة ما التقيتو، صوركن، كويز «قديش بتعرفني؟»، ووعد مخبّى بكرت بتخدشو… وبالآخر صورة بتنزّلها ستوري</p>
             <div class="chips"><span>السما ليلة ما التقيتو</span><span>صوركن</span><span>كويز</span><span>كرت خدش</span><span>موسيقى خاصة</span></div>
             <div class="foot"><span class="from">السعر<b data-from="wrapped"></b></span><a class="btn" href="demo/wrapped/">جرّب المثال</a></div>
@@ -382,7 +392,7 @@ document.querySelectorAll('[data-from]').forEach(b => { b.textContent = R.fmt(R.
 
 // prices
 const plans = document.getElementById('plans');
-const TAB_NAME = { gift: 'رسالة حب', wrapped: 'ملخّص حبّنا', wedding: 'دعوة عرس' };
+const TAB_NAME = { gift: 'رسالة حب', days: '٣٠ يوم حب', wrapped: 'ملخّص حبّنا', wedding: 'دعوة عرس' };
 function showPlans(kind) {
   const many = R.prices[kind].length > 1;
   plans.innerHTML = R.prices[kind].map(p => `
