@@ -399,8 +399,8 @@
    EDIT THIS PER CLIENT — everything on the page comes from here
    ============================================================ */
 const LETTER = {
-  to: 'فوفي',
-  from: 'حبيبك',
+  to: 'فوفية',
+  from: 'جوزك',
   greeting: 'فوفيتي العسل،',
   letterDate: 'كانون الأول ٢٠٢٦',
   body: [
@@ -424,7 +424,7 @@ const LETTER = {
     // icon: meet | chat | trip | ring | home | star ; photo: optional file name next to this page
     { icon: 'chat', date: '٢٣ حزيران ٢٠٢٢', title: 'أول مرة حكينا', text: 'ومن يومها ما عاد بدي وقّف حكي معك.', photo: '' },
     { icon: 'star', date: '٢٨ حزيران ٢٠٢٢', title: 'أول مرة قلتلك بحبك', text: 'وما بطّلت قولها من وقتها.', photo: '' },
-    { icon: 'trip', date: '٦ تموز ٢٠٢٢', title: 'أول مشوار لبعيد', text: 'ومن وقتها صار بدي روح معك لكل مكان.', photo: '' },
+    { icon: 'trip', date: '٦ تموز ٢٠٢٢', title: 'أول طلعة', text: 'ومن وقتها ما عاد حليت الطلعة إلا معك.', photo: '' },
     { icon: 'home', date: '٧ تموز ٢٠٢٢', title: 'صرنا مع بعض', text: 'أحلى ٧ بحياتي.', photo: '' },
     { icon: 'ring', date: 'هلأ', title: 'وهلأ…', text: 'كل ٧ عم نقرّب أكتر ليوم الخاتم.', photo: '' }
   ],
@@ -434,7 +434,7 @@ const LETTER = {
     { title: 'لمّا تكوني زعلانة', text: 'تذكّري إنو قرّبت خطبتنا 😉' },
     { title: 'لمّا ما يجيكي نوم', text: 'سكّري عيونك وتخيّلي إنك بحضني وأنا عم ملّس على شعرك… وعدّي معي: واحد بحبك، اتنين بحبك، تلاتة بحبك… لبين ما تغفي. تصبحي على خير يا عسل.' }
   ],
-  closing: 'بحبك يا فوفي… وهي مش آخر رسالة',
+  closing: 'بحبك يا فوفية… وهي مش آخر رسالة',
   heartReply: 'وأنا بحبك أكتر 🤍',
   whatsapp: '',          // sender's number: the reply button opens a chat with him
   music: '',                         // e.g. 'music.mp3' next to this file; empty = no music button
@@ -460,7 +460,7 @@ $('letterBody').innerHTML = LETTER.body.map(p => `<p>${words(p)}</p>`).join('');
 $('poemText').innerHTML = words(LETTER.poem);
 
 // Reply on WhatsApp
-$('replyBtn').href = `https://wa.me/${LETTER.whatsapp}?text=${encodeURIComponent(`وصلتني رسالتك يا حبيبي 💌\n`)}`;
+$('replyBtn').href = `https://wa.me/${LETTER.whatsapp}?text=${encodeURIComponent(`وصلتني رسالتك يا جوزي 💌\n`)}`;
 
 /* ---------- Together counter ---------- */
 const met = new Date(LETTER.metDate);
