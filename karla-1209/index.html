@@ -82,6 +82,7 @@
   .card .sign { margin-top: 14px; color: var(--muted); font-size: 14px; }
   .card .x { position: absolute; top: 12px; left: 12px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: var(--muted); }
   .card .x svg { width: 18px; height: 18px; }
+  .card .dreply { display: inline-block; margin-top: 10px; font-size: 14px; font-weight: 700; color: var(--rose); text-decoration: underline; }
   .card .go { margin-top: 18px; background: var(--gold); color: var(--wine); font-weight: 700; padding: 12px 26px; border-radius: 99px; display: none; }
   .card.final .go { display: inline-block; }
 
@@ -205,6 +206,7 @@
     <h3 id="cTitle"></h3>
     <div class="txt" id="cText"></div>
     <div class="sign" id="cSign"></div>
+    <a class="dreply" id="cReply" target="_blank" rel="noopener">ردّي عليه عن هاليوم</a>
     <button class="go" id="cGo" type="button"></button>
   </div>
 </div>
@@ -234,6 +236,7 @@ const DAYS = {
       'وآسف لأني قصّرت بحقك بهالفترة. كنتِ دايماً جنبي، وأنا كنت غايب عنك بأوقات كان لازم كون فيها أول واحد حدّك.',
       'ومبارح كان عيد ميلادك… اليوم اللي كان لازم يكون أحلى يوم إلك، وما قدرت خلّيكي تنبسطي فيه. وهاد الشي واجعني أكتر من أي شي.',
       'ما رح إكتبلك وعود. بس بدي عوّضك عن هداك اليوم… مو بيوم واحد، بـ٣٠ يوم. كل يوم رح ينفتحلك شي صغير منّي، لتعرفي إنك ببالي كل يوم، وإنك أغلى من أي عصبية وأي زعل.',
+      'وهالـ٣٠ يوم… رح خلّيلك ياهن كلّهن حلوين، يوم ورا يوم، لحتى ترجع ضحكتك متل ما بعرفها.',
       'كل سنة وإنتِ بخير يا أحلى شي بحياتي… ولو متأخر يوم.'
     ],
     signoff: 'حبيبك،',
@@ -284,7 +287,8 @@ const DAYS = {
   closing: 'بحبك يا كارلا… وهاد مش آخر شهر',
   heartReply: 'وأنا بحبك أكتر 🤍',
   whatsapp: '',                  // sender's number: the reply button opens a chat with him
-  music: ''                      // e.g. 'music.mp3' next to this file; empty = no music button
+  instagram: 'alleith_20',       // custom: no WhatsApp given, replies go to his Instagram DMs
+  music: 'music.mp3'                      // e.g. 'music.mp3' next to this file; empty = no music button
 };
 /* ============================================================ */
 
@@ -332,7 +336,10 @@ $('fClosing').textContent = DAYS.closing;
 $('cSign').textContent = '— ' + DAYS.from;
 $('replyBtn').textContent = g('ردّي على الرسالة', 'ردّ على الرسالة');
 $('replyBtn').href = `https://wa.me/${DAYS.whatsapp}?text=${encodeURIComponent(`وصلتني الـ٣٠ يوم يا ${DAYS.from} 💌\n`)}`;
-if (!DAYS.whatsapp) $('replyBtn').style.display = 'none';
+if (DAYS.instagram) $('replyBtn').href = `https://ig.me/m/${DAYS.instagram}`;
+else if (!DAYS.whatsapp) $('replyBtn').style.display = 'none';
+const REPLY = DAYS.instagram ? `https://ig.me/m/${DAYS.instagram}` : (DAYS.whatsapp ? `https://wa.me/${DAYS.whatsapp}` : '');
+if (REPLY) $('cReply').href = REPLY; else $('cReply').style.display = 'none';
 $('fBody').innerHTML = DAYS.letter.body.map(p => `<p>${p.split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ')}</p>`).join('');
 if (DAYS.metDate) {
   const d = Math.floor((Date.now() - new Date(DAYS.metDate + 'T00:00:00')) / 864e5);
