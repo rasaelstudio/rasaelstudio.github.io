@@ -220,7 +220,7 @@ const DAYS = {
   to: 'كارلا',
   from: 'الليث',
   forHim: false,                 // true = the texts speak to a man
-  start: '2026-12-10',           // day 1 opens on this date (00:00 her time); one new day every midnight
+  start: 'first-open',           // custom: day 1 opens the first time she opens the page (right after the long letter); one new day every midnight
   demo: false,                   // true = shows the day switcher (demo link only); false for clients
   // custom for this order: a long letter she reads first, before the 30 days
   opening: {
@@ -304,7 +304,12 @@ const save = a => { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch 
 let seen = new Set(load());
 
 /* ---------- which day is it ---------- */
-const startAt = new Date(DAYS.start + 'T00:00:00');
+let startStr = DAYS.start;
+if (startStr === 'first-open') {   // remember the day she first opened it, on her phone
+  const n0 = new Date(), d0 = `${n0.getFullYear()}-${String(n0.getMonth() + 1).padStart(2, '0')}-${String(n0.getDate()).padStart(2, '0')}`;
+  try { startStr = localStorage.getItem(KEY + ':start') || d0; localStorage.setItem(KEY + ':start', startStr); } catch { startStr = d0; }
+}
+const startAt = new Date(startStr + 'T00:00:00');
 const qDay = +new URLSearchParams(location.search).get('day');
 function realDay() {
   const now = new Date(); const mid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
