@@ -446,6 +446,10 @@ if (DAYS.music) {
   audio = new Audio(DAYS.music); audio.loop = true;
   $('musicBtn').style.display = 'grid';
   $('musicBtn').onclick = () => audio.paused ? audio.play() : audio.pause();
+  // custom: the song starts as soon as she opens the link (if the phone blocks it, on her first touch)
+  audio.play().catch(() => {});
+  const kick = () => { if (audio.paused) audio.play().catch(() => {}); document.removeEventListener('pointerdown', kick, true); };
+  document.addEventListener('pointerdown', kick, true);
 }
 
 /* ---------- opening letter (custom): shown first, until she has read it once ---------- */
