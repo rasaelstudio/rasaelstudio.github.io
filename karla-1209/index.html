@@ -93,6 +93,8 @@
   #opening .kick { text-align: center; color: var(--gold); font-weight: 700; font-size: 14px; }
   #opening h2 { text-align: center; font-size: 30px; margin: 4px 0 22px; }
   #opening .go2 { text-align: center; margin-top: 26px; }
+  #togeth { margin: 10px auto 0; display: inline-block; background: var(--paper); border: 1px solid var(--line); border-radius: 99px; padding: 4px 16px; font-size: 14px; color: var(--muted); }
+  #togeth b { color: var(--rose); font-size: 16px; font-variant-numeric: tabular-nums; }
   #reread { display: none; margin: 8px auto 0; font-size: 14px; color: var(--rose); font-weight: 700; text-decoration: underline; }
 
   /* ---------- Final letter ---------- */
@@ -165,6 +167,7 @@
     <div class="kick">٣٠ يوم حب</div>
     <h2 id="calTitle"></h2>
     <div class="from" id="calFrom"></div>
+    <div id="togeth"></div>
     <button id="reread" type="button">اقري رسالتي الأولى</button>
   </header>
   <div class="prog">
@@ -283,7 +286,7 @@ const DAYS = {
     ],
     signoff: 'حبيبك،'
   },
-  metDate: '',                   // the day they met (counter on the last page); empty = no counter
+  metDate: '2026-01-03',         // the day they met (counter on the last page); empty = no counter
   closing: 'بحبك يا كارلا… وهاد مش آخر شهر',
   heartReply: 'وأنا بحبك أكتر 🤍',
   whatsapp: '',                  // sender's number: the reply button opens a chat with him
@@ -346,6 +349,13 @@ if (DAYS.metDate) {
   $('countDays').textContent = num(d);
   $('countTop').textContent = 'من ' + new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(DAYS.metDate + 'T00:00:00'));
 } else $('countBox').style.display = 'none';
+/* custom: a live 'together since' counter at the top of the calendar */
+function togeth() {
+  if (!DAYS.metDate) { $('togeth').style.display = 'none'; return; }
+  const s = Math.max(0, Math.floor((Date.now() - new Date(DAYS.metDate + 'T00:00:00')) / 1000));
+  $('togeth').innerHTML = `صرلنا سوا <b>${num(Math.floor(s / 86400))}</b> يوم و<b dir="ltr" style="unicode-bidi:isolate">${num(Math.floor(s / 3600) % 24, 2)}:${num(Math.floor(s / 60) % 60, 2)}:${num(s % 60, 2)}</b>`;
+}
+togeth(); setInterval(togeth, 1000);
 
 /* floating hearts on the intro */
 for (let i = 0; i < 14; i++) { const h = document.createElement('i'); h.textContent = '♥'; h.style.left = (i * 7.3 % 100) + '%'; h.style.fontSize = (14 + (i * 5) % 18) + 'px'; h.style.animationDuration = (9 + (i * 3) % 8) + 's'; h.style.animationDelay = (-i * 1.3) + 's'; $('hearts').appendChild(h); }
