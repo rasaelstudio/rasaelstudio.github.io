@@ -93,7 +93,21 @@
   footer { text-align: center; color: var(--muted); font-size: 14px; padding: 36px 0 10px; }
   footer a { direction: ltr; display: inline-block; color: var(--wine); font-weight: 700; }
 
-  .float { position: fixed; z-index: 20; left: 16px; right: 16px; bottom: calc(14px + env(safe-area-inset-bottom)); max-width: 528px; margin-inline: auto; transition: transform .3s, opacity .3s; }
+  .btn { white-space: nowrap; min-width: 0; }
+  .float { position: fixed; z-index: 20; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); max-width: 536px; margin-inline: auto; transition: transform .3s, opacity .3s;
+    gap: 8px; padding: 8px; border-radius: 40px; background: rgba(251,241,230,.94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 0 0 1px var(--line), 0 14px 34px -10px rgba(42,13,22,.35); }
+  .float .btn { min-height: 52px; box-shadow: none; }
+  @media (max-width: 360px) { .duo .btn { font-size: 15px; gap: 6px; } .duo .btn svg { width: 20px; height: 20px; } }
+
+  .feat { display: flex; align-items: stretch; margin-top: 18px; background: #fff; border: 1.5px solid #E8A9B6; border-radius: var(--r); overflow: hidden; box-shadow: 0 20px 36px -26px rgba(200,57,79,.7); }
+  .feat .shot { flex: none; width: 42%; background: #F3D9D1; }
+  .feat .shot img { width: 100%; height: 100%; object-fit: cover; }
+  .feat .txt { padding: 16px 16px 14px; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+  .feat .new { align-self: flex-start; background: #8E2B44; color: #FBF5EC; font-size: 12px; font-weight: 700; padding: 1px 10px; border-radius: 20px; }
+  .feat h3 { font-size: 20px; color: var(--wine); }
+  .feat p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+  .feat .cust { color: #8E2B44; font-weight: 700; font-size: 13px; }
+  .feat span { margin-top: 4px; font-weight: 700; color: #7E1324; font-size: 14px; }
   .float.hide { transform: translateY(140%); opacity: 0; pointer-events: none; }
 </style>
 </head>
@@ -130,6 +144,7 @@
     <h2 class="h2" style="margin-top:34px">لمين بدك ياها؟</h2>
     <div class="pick" id="pick">
       <button type="button" aria-pressed="true" data-msg="بدي رسالة حب لحبيبتي">رسالة حب</button>
+      <button type="button" aria-pressed="false" data-msg="بدي باقة ورد إلكترونية">باقة ورد</button>
       <button type="button" aria-pressed="false" data-msg="بدي صفحة عيد ميلاد">عيد ميلاد</button>
       <button type="button" aria-pressed="false" data-msg="بدي صفحة اعتذار، زعلانة مني">صالحها</button>
       <button type="button" aria-pressed="false" data-msg="عندي فكرة تانية">شي تاني</button>
@@ -165,8 +180,12 @@
   <section>
     <h2 class="h2">جرّبها بنفسك</h2>
     <p class="sub">افتح المثال من موبايلك، متل ما رح يوصلها</p>
+    <a class="feat" href="../demo/bouquet/">
+      <div class="shot"><img src="../assets/bouquet-closed.jpg" alt="باقة ورد إلكترونية"></div>
+      <div class="txt"><b class="new">جديد</b><h3>باقة ورد ما بتدبل</h3><p>١٥ وردة بتكبر قدّامها، وكل وردة بتكبس عليها فيها رسالة منك</p><p class="cust">وبتختار ألوان الورد والتغليف والرسائل متل ما بدك</p><span>جرّب الباقة ←</span></div>
+    </a>
     <div class="demos">
-      <a class="demo" href="../demo/30days/"><div class="shot"><img src="../assets/days-closed.jpg" alt="٣٠ يوم حب"></div><h3>٣٠ يوم حب</h3><span>جديد · جرّب</span></a>
+      <a class="demo" href="../demo/30days/"><div class="shot"><img src="../assets/days-closed.jpg" alt="٣٠ يوم حب"></div><h3>٣٠ يوم حب</h3><span>جرّب</span></a>
       <a class="demo" href="../demo/letter-1500/"><div class="shot"><img src="../assets/letter-closed.jpg" alt="رسالة حب"></div><h3>رسالة حب</h3><span>جرّب</span></a>
       <a class="demo" href="../demo/birthday/"><div class="shot"><img src="../assets/birthday-closed.jpg" alt="عيد ميلاد"></div><h3>عيد ميلاد</h3><span>جرّب</span></a>
       <a class="demo" href="../demo/sorry/"><div class="shot"><img src="../assets/sorry-closed.jpg" alt="صالحها"></div><h3>صالحها</h3><span>جرّب</span></a>
