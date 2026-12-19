@@ -225,7 +225,7 @@ const DAYS = {
   to: 'كارلا',
   from: 'الليث',
   forHim: false,                 // true = the texts speak to a man
-  start: 'first-open',           // custom: day 1 opens the first time she opens the page (right after the long letter); one new day every midnight
+  start: '2026-12-19',           // reset on request: day 1 = 19 Dec 2026, one new day every midnight
   demo: false,                   // true = shows the day switcher (demo link only); false for clients
   // custom for this order: a long letter she reads first, before the 30 days
   opening: {
@@ -305,7 +305,7 @@ const HEART = '<svg viewBox="0 0 32 30"><path d="M16 29S2 20.2 2 10.6C2 5.8 5.8 
 const LOCK = '<svg viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 0 1 10 0v2h1v11H6V10zm2 0h6V8a3 3 0 0 0-6 0z"/></svg>';
 
 /* ---------- storage (opened days are remembered on her phone) ---------- */
-const KEY = 'rasael30:' + location.pathname;
+const KEY = 'rasael30:' + location.pathname + ':r1219';   // new key = opened days start fresh after the reset
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
 const save = a => { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch {} };
 let seen = new Set(load());
@@ -453,7 +453,7 @@ if (DAYS.music) {
 }
 
 /* ---------- opening letter (custom): shown first, until she has read it once ---------- */
-const O = DAYS.opening, OKEY = KEY + ':opening';
+const O = DAYS.opening, OKEY = 'rasael30:' + location.pathname + ':opening';   // the long letter stays read
 let oTimer;
 if (O) {
   $('oKick').textContent = O.kick; $('oTitle').textContent = O.title;
