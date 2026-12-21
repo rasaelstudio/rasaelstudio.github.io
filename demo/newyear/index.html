@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أول رسالة بـ ٢٠٢٧</title>
+<meta property="og:title" content="في شي إلك… بينفتح أول دقيقة بـ ٢٠٢٧">
+<meta property="og:description" content="افتحيها… وشوفي قديش باقي">
+<meta name="theme-color" content="#070B1C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=El+Messiri:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #070B1C; --navy: #0E1530; --navy2: #18224a; --gold: #E2B45C; --gold2: #F4D79A;
+    --cream: #FBF1E6; --paper: #FFF8EF; --line: #E8D4C2; --pink: #F07C8C; --rose: #C8394F;
+    --ink: #22182a; --muted: #9aa3c4;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body { background: var(--night); color: var(--cream); font: 400 16px/1.75 "IBM Plex Sans Arabic", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  body.locked { overflow: hidden; }
+  h1, h2, h3, .display { font-family: "El Messiri", serif; font-weight: 700; line-height: 1.3; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  section { overflow-x: clip; }
+  #sky, #fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  #sky { z-index: 0; }
+  #fx { z-index: 30; }
+
+  /* ---------- Waiting / reveal screen ---------- */
+  #top { position: relative; z-index: 2; min-height: 100svh; display: grid; place-items: center; text-align: center; padding: 40px 22px; background: radial-gradient(120% 70% at 50% 100%, rgba(226,180,92,.14), transparent 60%); }
+  .to { display: inline-block; color: var(--gold); font-weight: 700; font-size: 15px; border: 1px solid rgba(226,180,92,.45); border-radius: 99px; padding: 3px 16px; }
+  #title { font-size: clamp(30px, 9vw, 40px); margin: 16px 0 6px; }
+  #teaser { color: #c9cfe6; max-width: 310px; margin: 0 auto; }
+  #clock { display: flex; justify-content: center; gap: 10px; margin: 34px 0 8px; direction: rtl; }
+  .unit { width: 76px; padding: 12px 0 8px; border-radius: 16px; background: rgba(255,255,255,.06); border: 1px solid rgba(226,180,92,.3); }
+  .unit b { display: block; font-family: "El Messiri", serif; font-size: 38px; line-height: 1.1; color: var(--gold2); font-variant-numeric: tabular-nums; }
+  .unit small { font-size: 12.5px; color: var(--muted); }
+  .unit.hide { display: none; }
+  #clockNote { font-size: 13.5px; color: var(--muted); }
+  .seal { width: 86px; height: 86px; margin: 34px auto 0; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #f6d590, #c08a2e 70%); box-shadow: 0 0 0 6px rgba(226,180,92,.15), 0 16px 30px -10px rgba(0,0,0,.6); animation: pulse 2.6s ease-in-out infinite; }
+  .seal svg { width: 40px; height: 40px; fill: #7a4f12; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 14px rgba(226,180,92,.07), 0 16px 30px -10px rgba(0,0,0,.6); } }
+
+  /* the year turning over */
+  #year { font-family: "El Messiri", serif; font-weight: 700; font-size: clamp(84px, 30vw, 130px); line-height: 1; color: var(--gold2); display: none; justify-content: center; direction: ltr; filter: drop-shadow(0 8px 30px rgba(226,180,92,.45)); }
+  #year.on { display: flex; }
+  .slot { display: inline-block; height: 1em; overflow: hidden; }
+  .slot span { display: block; height: 1em; transition: transform 1.1s cubic-bezier(.6,0,.2,1); }
+  #year.turn .slot span { transform: translateY(-1em); }
+  #hello { font-size: clamp(28px, 8.5vw, 38px); margin: 18px 0 4px; opacity: 0; transform: translateY(12px); transition: 1s ease .9s; }
+  #helloSub { color: #c9cfe6; opacity: 0; transition: 1s ease 1.3s; }
+  #openBtn { margin-top: 30px; background: var(--gold); color: var(--night); font-weight: 700; padding: 14px 36px; border-radius: 99px; font-size: 18px; box-shadow: 0 14px 30px -12px rgba(226,180,92,.8); opacity: 0; transform: scale(.9); transition: 1s ease 1.8s; pointer-events: none; }
+  #top.open #hello, #top.open #helloSub { opacity: 1; transform: none; }
+  #top.open #openBtn { opacity: 1; transform: none; pointer-events: auto; animation: breathe 2.4s ease-in-out 3s infinite; }
+  @keyframes breathe { 50% { transform: scale(1.05); } }
+  #top.open .wait { display: none; }
+  #top:not(.open) .reveal { display: none; }
+
+  /* ---------- Letter ---------- */
+  #rest { display: none; position: relative; z-index: 2; }
+  #rest.on { display: block; }
+  .wrap { max-width: 460px; margin: 0 auto; padding: 56px 18px 30px; }
+  .kick { text-align: center; color: var(--gold); font-weight: 700; font-size: 14px; }
+  .wrap h2 { text-align: center; font-size: 30px; margin: 2px 0 24px; }
+  .letter { background: var(--paper); color: var(--ink); border-radius: 18px; padding: 30px 22px 26px; font-family: "Amiri", serif; background-image: repeating-linear-gradient(to bottom, transparent 0 35px, rgba(232,212,194,.6) 35px 36px); box-shadow: 0 30px 60px -24px rgba(0,0,0,.7); }
+  .letter .greet { font-weight: 700; font-size: 25px; color: var(--rose); margin-bottom: 8px; }
+  .letter p { font-size: 19px; line-height: 1.9; margin-bottom: 10px; }
+  .letter .w { opacity: 0; transition: opacity .45s ease; } .letter .w.in { opacity: 1; }
+  .letter .sig { margin-top: 14px; text-align: left; color: #8b7680; font-size: 17px; }
+  .letter .sig b { display: block; font-size: 24px; color: var(--rose); }
+
+  /* ---------- Wishes ---------- */
+  .wish { display: flex; gap: 14px; align-items: flex-start; background: rgba(255,255,255,.05); border: 1px solid rgba(226,180,92,.25); border-radius: 18px; padding: 16px 16px; margin-bottom: 12px; opacity: 0; transform: translateY(18px); transition: .7s ease; }
+  .wish.in { opacity: 1; transform: none; }
+  .wish b { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--gold); color: var(--night); display: grid; place-items: center; font-family: "El Messiri", serif; font-size: 20px; }
+  .wish span { font-size: 17px; line-height: 1.8; padding-top: 4px; }
+  .photo { margin: 10px auto 0; width: min(100%, 360px); border-radius: 18px; overflow: hidden; border: 6px solid var(--paper); transform: rotate(-2deg); box-shadow: 0 24px 50px -20px rgba(0,0,0,.7); }
+  .photo img { display: block; width: 100%; }
+
+  /* ---------- End ---------- */
+  .end { text-align: center; padding: 30px 18px 70px; }
+  .end h3 { font-size: 26px; margin-bottom: 18px; }
+  #bigHeart { width: 92px; height: 92px; display: grid; place-items: center; margin: 0 auto; border-radius: 50%; background: rgba(240,124,140,.12); transition: transform .2s; }
+  #bigHeart:active { transform: scale(.9); }
+  #bigHeart svg { width: 54px; height: 54px; fill: var(--pink); }
+  #heartReply { min-height: 28px; margin: 10px 0 18px; color: var(--gold2); font-weight: 700; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; background: var(--pink); color: var(--night); font-weight: 700; padding: 13px 26px; border-radius: 99px; text-decoration: none; }
+  .credit { text-align: center; font-size: 12.5px; color: #6f7799; margin-top: 34px; }
+  .credit a { color: var(--gold); text-decoration: none; }
+  .fly { position: fixed; pointer-events: none; z-index: 80; animation: fly 1.6s ease-out forwards; }
+  .fly svg { width: 26px; height: 26px; fill: var(--pink); }
+  @keyframes fly { to { transform: translate(var(--dx), -320px) scale(1.4); opacity: 0; } }
+  #musicBtn { position: fixed; top: 14px; left: 14px; z-index: 45; width: 42px; height: 42px; border-radius: 50%; background: rgba(255,255,255,.1); color: var(--gold2); display: none; place-items: center; }
+  #musicBtn svg { width: 20px; height: 20px; }
+</style>
+</head>
+<body class="locked">
+<canvas id="sky"></canvas>
+<canvas id="fx"></canvas>
+<button id="musicBtn" type="button" aria-label="موسيقى"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button>
+
+<section id="top">
+  <div>
+    <span class="to" id="toLine"></span>
+    <div class="wait">
+      <h1 id="title"></h1>
+      <p id="teaser"></p>
+      <div id="clock">
+        <div class="unit" id="uD"><b id="cD">٠</b><small>يوم</small></div>
+        <div class="unit"><b id="cH">٠٠</b><small>ساعة</small></div>
+        <div class="unit"><b id="cM">٠٠</b><small>دقيقة</small></div>
+        <div class="unit"><b id="cS">٠٠</b><small>ثانية</small></div>
+      </div>
+      <p id="clockNote"></p>
+      <div class="seal"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.6 4.5c2.2 0 3.8 1.3 5.4 3.2 1.6-1.9 3.2-3.2 5.4-3.2 3.6 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg></div>
+    </div>
+    <div class="reveal">
+      <div id="year"><span id="y3"></span><span class="slot"><span id="yOld"></span><span id="yNew"></span></span></div>
+      <h1 id="hello"></h1>
+      <p id="helloSub"></p>
+      <button id="openBtn" type="button"></button>
+    </div>
+  </div>
+</section>
+
+<div id="rest">
+  <div class="wrap" id="letterWrap">
+    <p class="kick" id="letterKick"></p>
+    <h2 id="letterTitle"></h2>
+    <div class="letter" id="letter"></div>
+  </div>
+  <div class="wrap" id="wishWrap">
+    <p class="kick" id="wishKick"></p>
+    <h2 id="wishTitle"></h2>
+    <div id="wishes"></div>
+    <div class="photo" id="photo" hidden><img id="photoImg" alt=""></div>
+  </div>
+  <div class="end">
+    <h3 id="endTitle"></h3>
+    <button id="bigHeart" type="button" aria-label="قلب"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.6 4.5c2.2 0 3.8 1.3 5.4 3.2 1.6-1.9 3.2-3.2 5.4-3.2 3.6 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg></button>
+    <div id="heartReply"></div>
+    <a class="btn" id="replyBtn" target="_blank" rel="noopener"></a>
+    <p class="credit">صُنعت بحب · <a href="https://rasaelstudio.github.io" target="_blank" rel="noopener">رسائل</a></p>
+  </div>
+</div>
+
+<script>
+/* ===========================================================
+   EDIT THIS PER CLIENT — everything on the page comes from here
+   =========================================================== */
+const NY = {
+  demo: true,                // true = the countdown runs for a few seconds (?s=20 changes it); false = real midnight
+  year: 2027,                // the page opens at 00:00 on 1 January of this year, in HER phone's own time zone
+  to: 'نور',
+  from: 'كريم',
+  forHim: false,             // true when a girl sends it to a boy: the wording switches to masculine
+  teaser: 'في رسالة إلك… بتنفتح أول دقيقة بالسنة الجديدة، ولا دقيقة قبل',
+  hello: 'كل سنة وإنتِ حبيبتي',
+  helloSub: 'أول شي بـ ٢٠٢٧… كان إنتِ',
+  letter: {
+    greet: 'حبيبتي نور،',
+    paras: [
+      'حبيت أول كلمة بتقريها بهالسنة تكون مني. مو لأني بدي أكون أول واحد يقلّك كل سنة وإنتِ سالمة، بس لأنك إنتِ أول شي بفكّر فيه بكل سنة.',
+      'السنة اللي راحت فيها أيام حلوة وأيام صعبة، بس كل يوم كنتِ فيه معي كان أخف. ضحكتك كانت أحلى شي صار فيها.',
+      'وهالسنة… ما بدي منها شي غير إنك تضلّي جنبي.'
+    ],
+    sign: 'حبيبك',
+  },
+  wishTitle: 'أمنياتي إلنا بـ ٢٠٢٧',
+  wishes: [
+    'نسافر سوا… ولو لمكان قريب',
+    'نضحك أكتر ما نزعل',
+    'نشرب قهوتنا الصبح سوا كل جمعة',
+    'تتحقق كل شي بتتمنيه… وأنا جنبك',
+  ],
+  photo: '',                 // optional: 'us.jpg' next to this file
+  endTitle: 'وإنتِ أحلى شي بكل سنة',
+  heartReply: 'وصل قلبك… 🤍',
+  whatsapp: '963900000000',
+  music: '',                 // e.g. 'music.mp3' next to this file; starts when she taps «افتحي رسالتك»
+};
+/* =========================================================== */
+
+const $ = (id) => document.getElementById(id);
+const AR = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+const two = (n) => AR(String(n).padStart(2, '0'));
+const he = NY.forHim;
+const q = new URLSearchParams(location.search);
+window.addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
+
+/* ---------- words ---------- */
+$('toLine').textContent = 'لـ ' + NY.to;
+$('title').textContent = 'أول رسالة بـ ' + AR(NY.year);
+$('teaser').textContent = NY.teaser;
+$('hello').textContent = NY.hello;
+$('helloSub').textContent = NY.helloSub;
+$('openBtn').textContent = he ? 'افتح رسالتك' : 'افتحي رسالتك';
+$('letterKick').textContent = 'من ' + NY.from;
+$('letterTitle').textContent = 'أول رسالة بـ ' + AR(NY.year);
+$('wishKick').textContent = AR(NY.year);
+$('wishTitle').textContent = NY.wishTitle;
+$('endTitle').textContent = NY.endTitle;
+$('replyBtn').textContent = he ? 'ردّ عليها عالواتساب' : 'ردّي عليه عالواتساب';
+$('replyBtn').href = `https://wa.me/${NY.whatsapp}?text=${encodeURIComponent(`وصلتني رسالتك يا ${NY.from}… وكل سنة وإنتَ حبيبي`)}`;
+if (he) $('replyBtn').href = `https://wa.me/${NY.whatsapp}?text=${encodeURIComponent(`وصلتني رسالتك يا ${NY.from}… وكل سنة وإنتِ حبيبتي`)}`;
+if (!NY.whatsapp) $('replyBtn').style.display = 'none';
+const y = AR(NY.year), yOld = AR(NY.year - 1);
+$('y3').textContent = y.slice(0, 3); $('yOld').textContent = yOld.slice(3); $('yNew').textContent = y.slice(3);
+
+// the letter, word by word (whole words, so Arabic letters stay joined)
+const L = $('letter');
+const words = (txt) => txt.split(/(\s+)/).map((w) => (/^\s+$/.test(w) ? w : `<span class="w">${w}</span>`)).join('');
+L.innerHTML = `<div class="greet">${words(NY.letter.greet)}</div>` + NY.letter.paras.map((p) => `<p>${words(p)}</p>`).join('') + `<div class="sig">${words(NY.letter.sign)}<b>${words(NY.from)}</b></div>`;
+$('wishes').innerHTML = NY.wishes.map((w, i) => `<div class="wish"><b>${AR(i + 1)}</b><span>${w}</span></div>`).join('');
+if (!NY.wishes.length) $('wishWrap').style.display = 'none';
+if (NY.photo) { $('photoImg').src = NY.photo; $('photo').hidden = false; }
+
+/* ---------- the moment it opens ---------- */
+const demoSecs = Number(q.get('s')) || 12;
+const preview = q.has('pv');                       // our preview recordings: a short countdown on a real client page
+const target = NY.demo || preview ? Date.now() + (preview ? (Number(q.get('pv')) || 8) : demoSecs) * 1000 : new Date(NY.year, 0, 1, 0, 0, 0).getTime();
+
+function tick() {
+  const left = Math.max(0, target - Date.now());
+  const s = Math.floor(left / 1000), d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24, m = Math.floor(s / 60) % 60;
+  $('cD').textContent = AR(d); $('uD').classList.toggle('hide', d === 0);
+  $('cH').textContent = two(h); $('cM').textContent = two(m); $('cS').textContent = two(s % 60);
+  $('clockNote').textContent = d > 0 ? 'وبتنفتح لحالها عند نص الليل' : (he ? 'خلّيك هون… رح تنفتح لحالها' : 'خلّيكِ هون… رح تنفتح لحالها');
+  if (left <= 0) { reveal(true); return; }
+  setTimeout(tick, 250);
+}
+
+let revealed = false;
+function reveal(live) {
+  if (revealed) return; revealed = true;
+  $('top').classList.add('open');
+  $('year').classList.add('on');
+  setTimeout(() => $('year').classList.add('turn'), live ? 350 : 500);
+  setTimeout(() => show(live ? 7000 : 5000), 500);
+}
+if (target - Date.now() <= 0) reveal(false); else tick();
+
+$('openBtn').addEventListener('click', () => {
+  document.body.classList.remove('locked');
+  $('rest').classList.add('on');
+  startMusic();
+  $('letterWrap').scrollIntoView({ behavior: 'smooth' });
+  setTimeout(writeLetter, 700);
+});
+
+function writeLetter() {
+  const ws = [...L.querySelectorAll('.w')];
+  ws.forEach((w, i) => setTimeout(() => w.classList.add('in'), i * 120));
+}
+
+// wishes come in as she scrolls
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.3 });
+document.querySelectorAll('.wish').forEach((w) => io.observe(w));
+
+/* ---------- heart ---------- */
+const HEART = '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.6 4.5c2.2 0 3.8 1.3 5.4 3.2 1.6-1.9 3.2-3.2 5.4-3.2 3.6 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg>';
+$('bigHeart').addEventListener('click', (e) => {
+  $('heartReply').textContent = NY.heartReply;
+  for (let i = 0; i < 9; i++) {
+    const f = document.createElement('span'); f.className = 'fly'; f.innerHTML = HEART;
+    f.style.left = e.clientX - 13 + 'px'; f.style.top = e.clientY - 13 + 'px';
+    f.style.setProperty('--dx', (Math.random() * 160 - 80) + 'px'); f.style.animationDelay = i * 0.07 + 's';
+    document.body.appendChild(f); setTimeout(() => f.remove(), 2000);
+  }
+  burst(innerWidth / 2, innerHeight * 0.3);
+});
+
+/* ---------- music ---------- */
+let audio = null;
+function startMusic() { if (!audio) return; audio.play().catch(() => {}); }
+if (NY.music) {
+  audio = new Audio(NY.music); audio.loop = true;
+  $('musicBtn').style.display = 'grid';
+  $('musicBtn').addEventListener('click', () => (audio.paused ? audio.play() : audio.pause()));
+}
+
+/* ---------- night sky ---------- */
+const sky = $('sky'), sx = sky.getContext('2d'), fx = $('fx'), fc = fx.getContext('2d');
+let W = 0, H = 0, DPR = Math.min(2, window.devicePixelRatio || 1), stars = [];
+function size() {
+  W = innerWidth; H = innerHeight;
+  [sky, fx].forEach((c) => { c.width = W * DPR; c.height = H * DPR; c.getContext('2d').setTransform(DPR, 0, 0, DPR, 0, 0); });
+  stars = Array.from({ length: Math.round(W * H / 2600) }, () => ({ x: Math.random() * W, y: Math.random() * H * 0.85, r: Math.random() * 1.3 + 0.3, p: Math.random() * 6.28, s: Math.random() * 0.002 + 0.0008 }));
+}
+size(); addEventListener('resize', size);
+
+/* ---------- fireworks ---------- */
+const COLS = ['#F4D79A', '#E2B45C', '#F07C8C', '#FBF1E6', '#ffb38a'];
+let rockets = [], sparks = [], showUntil = 0;
+function launch() {
+  const x = W * (0.15 + Math.random() * 0.7);
+  rockets.push({ x, y: H + 10, vx: (Math.random() - 0.5) * 1.2, vy: -(H * 0.011 + Math.random() * 3.2), c: COLS[Math.floor(Math.random() * COLS.length)] });
+}
+function burst(x, y, c) {
+  const n = 70, col = c || COLS[Math.floor(Math.random() * COLS.length)];
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2, v = 2 + Math.random() * 3.2;
+    sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, c: Math.random() < 0.25 ? '#FBF1E6' : col });
+  }
+}
+function show(ms) { showUntil = performance.now() + ms; for (let i = 0; i < 3; i++) setTimeout(launch, i * 260); }
+let lastLaunch = 0;
+function frame(t) {
+  sx.clearRect(0, 0, W, H);
+  for (const s of stars) { sx.globalAlpha = 0.35 + 0.65 * Math.abs(Math.sin(s.p + t * s.s)); sx.fillStyle = '#fff'; sx.beginPath(); sx.arc(s.x, s.y, s.r, 0, 6.283); sx.fill(); }
+  sx.globalAlpha = 1;
+  fc.globalCompositeOperation = 'destination-out'; fc.fillStyle = 'rgba(0,0,0,.22)'; fc.fillRect(0, 0, W, H);
+  fc.globalCompositeOperation = 'lighter';
+  if (t < showUntil && t - lastLaunch > 520) { launch(); lastLaunch = t; }
+  rockets = rockets.filter((r) => {
+    r.x += r.vx; r.y += r.vy; r.vy += 0.09;
+    fc.fillStyle = r.c; fc.beginPath(); fc.arc(r.x, r.y, 2.2, 0, 6.283); fc.fill();
+    if (r.vy >= -0.5) { burst(r.x, r.y, r.c); return false; }
+    return true;
+  });
+  sparks = sparks.filter((p) => {
+    p.x += p.vx; p.y += p.vy; p.vx *= 0.975; p.vy = p.vy * 0.975 + 0.045; p.life -= 0.012;
+    fc.globalAlpha = Math.max(0, p.life); fc.fillStyle = p.c; fc.beginPath(); fc.arc(p.x, p.y, 1.8, 0, 6.283); fc.fill();
+    return p.life > 0;
+  });
+  fc.globalAlpha = 1; fc.globalCompositeOperation = 'source-over';
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
