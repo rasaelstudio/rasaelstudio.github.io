@@ -84,7 +84,7 @@ svg#bouquet{display:block;width:min(94vw,430px);height:auto;margin:6px auto 0;ov
 #musicBtn{position:fixed;top:14px;left:14px;z-index:12;width:44px;height:44px;border-radius:50%;border:0;background:rgba(110,31,51,.85);color:#FFF9F5;display:none;place-items:center;box-shadow:0 8px 18px -8px rgba(0,0,0,.5)}
 #musicBtn svg{width:20px;height:20px}
 #musicBtn.off{opacity:.55}
-.gold{position:fixed;top:-30px;z-index:9;width:13px;height:17px;border-radius:70% 10% 70% 10%;background:linear-gradient(135deg,#FFE7A3,#E8B23E);pointer-events:none;animation:goldfall linear forwards}
+.gold{position:fixed;top:-30px;z-index:9;width:13px;height:17px;border-radius:70% 10% 70% 10%;background:linear-gradient(135deg,#F7C6D0,#D9667F);pointer-events:none;animation:goldfall linear forwards}
 @keyframes goldfall{to{transform:translate(var(--dx),112vh) rotate(600deg);opacity:.2}}
 </style>
 </head>
@@ -106,10 +106,10 @@ svg#bouquet{display:block;width:min(94vw,430px);height:auto;margin:6px auto 0;ov
   <svg id="bouquet" viewBox="0 70 400 500" aria-label="باقة ورد">
     <defs>
       <radialGradient id="gB" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="44">
-        <stop offset="0" stop-color="#B9801A"/><stop offset=".55" stop-color="#F2C14E"/><stop offset="1" stop-color="#FFE7A3"/>
+        <stop offset="0" stop-color="#B8455E"/><stop offset=".55" stop-color="#E88EA0"/><stop offset="1" stop-color="#FBD3DB"/>
       </radialGradient>
       <radialGradient id="gB2" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="34">
-        <stop offset="0" stop-color="#A8701A"/><stop offset=".6" stop-color="#E8B23E"/><stop offset="1" stop-color="#FCDB8A"/>
+        <stop offset="0" stop-color="#A63B53"/><stop offset=".6" stop-color="#DC7489"/><stop offset="1" stop-color="#F6BCC8"/>
       </radialGradient>
       <radialGradient id="gR" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="44">
         <stop offset="0" stop-color="#4A0A14"/><stop offset=".55" stop-color="#8E1A2C"/><stop offset="1" stop-color="#D04A5E"/>
@@ -124,30 +124,30 @@ svg#bouquet{display:block;width:min(94vw,430px);height:auto;margin:6px auto 0;ov
       <radialGradient id="glow"><stop offset="0" stop-color="#FFE2B8" stop-opacity=".9"/><stop offset="1" stop-color="#FFE2B8" stop-opacity="0"/></radialGradient>
       <path id="pet" d="M0,0 C-20,-6 -28,-28 -12,-40 C-5,-44 5,-44 12,-40 C28,-28 20,-6 0,0Z"/>
       <symbol id="roseB" viewBox="-45 -45 90 90" overflow="visible">
-        <g fill="url(#gB)" stroke="#9A6A14" stroke-width=".8" stroke-opacity=".5">
+        <g fill="url(#gB)" stroke="#A8455C" stroke-width=".8" stroke-opacity=".5">
           <use href="#pet"/><use href="#pet" transform="rotate(72)"/><use href="#pet" transform="rotate(144)"/><use href="#pet" transform="rotate(216)"/><use href="#pet" transform="rotate(288)"/>
         </g>
-        <g fill="url(#gB2)" stroke="#9A6A14" stroke-width=".8" stroke-opacity=".5">
+        <g fill="url(#gB2)" stroke="#A8455C" stroke-width=".8" stroke-opacity=".5">
           <use href="#pet" transform="rotate(36) scale(.72)"/><use href="#pet" transform="rotate(108) scale(.72)"/><use href="#pet" transform="rotate(180) scale(.72)"/><use href="#pet" transform="rotate(252) scale(.72)"/><use href="#pet" transform="rotate(324) scale(.72)"/>
         </g>
-        <g fill="#D99A2B" stroke="#7A520E" stroke-width=".8" stroke-opacity=".6">
+        <g fill="#C8506A" stroke="#7E2A3E" stroke-width=".8" stroke-opacity=".6">
           <use href="#pet" transform="rotate(10) scale(.44)"/><use href="#pet" transform="rotate(130) scale(.44)"/><use href="#pet" transform="rotate(250) scale(.44)"/>
         </g>
-        <circle r="7.5" fill="#7A520E"/>
-        <path d="M-12,4 C-13,-10 11,-14 12,-1 C13,10 -4,13 -7,4" fill="none" stroke="#FFF1C2" stroke-width="1.2" stroke-opacity=".8"/><path d="M-5,1 C-5,-6 5,-6 5,0 C5,4 -2,5 -2,1" fill="none" stroke="#FFF1C2" stroke-width="1.4" stroke-linecap="round"/>
+        <circle r="7.5" fill="#8E2E45"/>
+        <path d="M-12,4 C-13,-10 11,-14 12,-1 C13,10 -4,13 -7,4" fill="none" stroke="#FBD3DB" stroke-width="1.2" stroke-opacity=".8"/><path d="M-5,1 C-5,-6 5,-6 5,0 C5,4 -2,5 -2,1" fill="none" stroke="#FBD3DB" stroke-width="1.4" stroke-linecap="round"/>
       </symbol>
-      <radialGradient id="gC" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="44"><stop offset="0" stop-color="#D8B48C"/><stop offset=".55" stop-color="#F5E3CC"/><stop offset="1" stop-color="#FFFAF3"/></radialGradient><radialGradient id="gC2" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="34"><stop offset="0" stop-color="#CFA67C"/><stop offset=".6" stop-color="#EFD9BE"/><stop offset="1" stop-color="#FFF6EA"/></radialGradient><symbol id="roseC" viewBox="-45 -45 90 90" overflow="visible">
-        <g fill="url(#gC)" stroke="#C9A27A" stroke-width=".8" stroke-opacity=".5">
+      <radialGradient id="gC" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="44"><stop offset="0" stop-color="#C96A82"/><stop offset=".55" stop-color="#F4B6C3"/><stop offset="1" stop-color="#FFE6EC"/></radialGradient><radialGradient id="gC2" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="34"><stop offset="0" stop-color="#BD5E77"/><stop offset=".6" stop-color="#EDA2B3"/><stop offset="1" stop-color="#FCD6DF"/></radialGradient><symbol id="roseC" viewBox="-45 -45 90 90" overflow="visible">
+        <g fill="url(#gC)" stroke="#B5576F" stroke-width=".8" stroke-opacity=".5">
           <use href="#pet"/><use href="#pet" transform="rotate(72)"/><use href="#pet" transform="rotate(144)"/><use href="#pet" transform="rotate(216)"/><use href="#pet" transform="rotate(288)"/>
         </g>
-        <g fill="url(#gC2)" stroke="#B8936C" stroke-width=".8" stroke-opacity=".5">
+        <g fill="url(#gC2)" stroke="#B5576F" stroke-width=".8" stroke-opacity=".5">
           <use href="#pet" transform="rotate(36) scale(.72)"/><use href="#pet" transform="rotate(108) scale(.72)"/><use href="#pet" transform="rotate(180) scale(.72)"/><use href="#pet" transform="rotate(252) scale(.72)"/><use href="#pet" transform="rotate(324) scale(.72)"/>
         </g>
-        <g fill="#E9CDAA" stroke="#A9825C" stroke-width=".8" stroke-opacity=".6">
+        <g fill="#E08DA0" stroke="#94435A" stroke-width=".8" stroke-opacity=".6">
           <use href="#pet" transform="rotate(10) scale(.44)"/><use href="#pet" transform="rotate(130) scale(.44)"/><use href="#pet" transform="rotate(250) scale(.44)"/>
         </g>
-        <circle r="7.5" fill="#B88A5E"/>
-        <path d="M-12,4 C-13,-10 11,-14 12,-1 C13,10 -4,13 -7,4" fill="none" stroke="#FFF4E6" stroke-width="1.2" stroke-opacity=".8"/><path d="M-5,1 C-5,-6 5,-6 5,0 C5,4 -2,5 -2,1" fill="none" stroke="#FFF4E6" stroke-width="1.4" stroke-linecap="round"/>
+        <circle r="7.5" fill="#94435A"/>
+        <path d="M-12,4 C-13,-10 11,-14 12,-1 C13,10 -4,13 -7,4" fill="none" stroke="#FFE6EC" stroke-width="1.2" stroke-opacity=".8"/><path d="M-5,1 C-5,-6 5,-6 5,0 C5,4 -2,5 -2,1" fill="none" stroke="#FFE6EC" stroke-width="1.4" stroke-linecap="round"/>
       </symbol>
       <symbol id="roseR" viewBox="-45 -45 90 90" overflow="visible">
         <g fill="url(#gR)" stroke="#4A0A14" stroke-width=".8" stroke-opacity=".5">
