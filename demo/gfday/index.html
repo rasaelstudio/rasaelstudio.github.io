@@ -602,7 +602,7 @@ const LOCK = { password: '', hint: '', forHim: GF.forHim };
 <script>
 (() => {
   if (!LOCK.password) return;
-  const norm = s => String(s).trim().toLowerCase().replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\s\/.\-_]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
+  const norm = s => String(s).trim().toLowerCase().replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\s\/\\.\-_,،]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
   const el = document.createElement('div'); el.id = 'rlock';
   el.innerHTML = `<div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
     <h2>${LOCK.forHim ? 'هالقرار إلك إنتَ بس' : 'هالقرار إلك إنتِ بس'}</h2><p>${LOCK.forHim ? 'اكتب كلمة السر' : 'اكتبي كلمة السر'}</p>
