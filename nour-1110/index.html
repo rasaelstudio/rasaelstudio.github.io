@@ -758,7 +758,21 @@ const LOCK = {
 <script>
 (() => {
   if (!LOCK.password) return;
-  const norm = s => String(s).trim().toLowerCase().replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\s\/\\.\-_,،]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
+  const digits = s => String(s).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+  const norm = s => digits(s).trim().toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[^\p{L}\p{N}]/gu, '');
+  const parts = s => digits(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  // a date password (like 15/6/2008) opens however it is typed: 15\6\2008, 15-06-2008, 15/6/08, 1562008, 15062008, 6/15/2008
+  const ok = (v, P = LOCK.password) => {
+    if (norm(v) === norm(P)) return true;
+    const p = parts(P);
+    if (p.length !== 3 || !p.every(x => /^\d+$/.test(x))) return false;
+    const [d, m, y] = p.map(x => String(+x)), y2 = y.slice(-2), q = parts(v);
+    const sameY = c => +c === +y || c === y2 || +c === +y2;
+    if (q.length === 3 && q.every(x => /^\d+$/.test(x)) && sameY(q[2]) && ((+q[0] === +d && +q[1] === +m) || (+q[0] === +m && +q[1] === +d))) return true;
+    const flat = norm(v), pads = n => [n, n.padStart(2, '0')];
+    for (const a of pads(d)) for (const b of pads(m)) for (const c of [y, y2]) if (flat === a + b + c || flat === b + a + c) return true;
+    return false;
+  };
   const KEY = 'rlock:' + location.pathname;
   try { if (sessionStorage.getItem(KEY) === '1') return; } catch {}
   const el = document.createElement('div');
@@ -777,7 +791,7 @@ const LOCK = {
   let tries = 0;
   el.querySelector('form').addEventListener('submit', e => {
     e.preventDefault();
-    if (norm(input.value) === norm(LOCK.password)) {
+    if ([].concat(LOCK.password).some(p => ok(input.value, p))) {
       try { sessionStorage.setItem(KEY, '1'); } catch {}
       input.blur(); el.classList.add('open');
       setTimeout(() => el.remove(), 800);
