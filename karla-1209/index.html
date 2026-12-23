@@ -378,7 +378,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('.day'); if (!b) return;
   const n = +b.dataset.n;
   if (n > today) {
-    const left = n - today;
+    const left = (!qDay && !DAYS.demo) ? n - realDay() : n - today;   // real days until it opens (also before day 1)
     toast(left === 1 ? g('هاد بينفتح بكرا… الصبر حلو 😉', 'هاد بينفتح بكرا… الصبر حلو 😉') : `هاد بينفتح بعد ${left === 2 ? 'يومين' : num(left) + (left <= 10 ? ' أيام' : ' يوم')}… الصبر حلو 😉`);
     return;
   }
@@ -388,9 +388,11 @@ document.addEventListener('click', e => {
 /* ---------- countdown to the next day ---------- */
 function tick() {
   if (today >= TOTAL) { $('nextLine').textContent = g('فتحتي كل الأيام… الرسالة الأخيرة إلك 🤍', 'فتحت كل الأيام… الرسالة الأخيرة إلك 🤍'); return; }
-  const now = new Date(); const nxt = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-  const s = Math.max(0, Math.floor((nxt - now) / 1000));
-  $('nextLine').innerHTML = `اليوم الجاي بينفتح بعد <b dir="ltr" style="unicode-bidi:isolate">${num(Math.floor(s / 3600), 2)}:${num(Math.floor(s / 60) % 60, 2)}:${num(s % 60, 2)}</b>`;
+  const now = new Date(), before = !qDay && !DAYS.demo && today === 0;   // before day 1: count down to the start date
+  const nxt = before ? startAt : new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  const s = Math.max(0, Math.floor((nxt - now) / 1000)), d = Math.floor(s / 86400), h = s % 86400;
+  const dw = d === 1 ? 'يوم و ' : d === 2 ? 'يومين و ' : d > 2 ? num(d) + (d <= 10 ? ' أيام و ' : ' يوم و ') : '';
+  $('nextLine').innerHTML = `${before ? 'أول يوم بينفتح بعد' : 'اليوم الجاي بينفتح بعد'} <b>${dw}</b><b dir="ltr" style="unicode-bidi:isolate">${num(Math.floor(h / 3600), 2)}:${num(Math.floor(h / 60) % 60, 2)}:${num(h % 60, 2)}</b>`;
   if (!qDay && !DAYS.demo && realDay() > today) { today = Math.min(realDay(), TOTAL); render(); }
 }
 tick(); setInterval(tick, 1000);
