@@ -391,7 +391,7 @@ const LOCK = {
     e.preventDefault();
     if ([].concat(LOCK.password).some(p => ok(input.value, p))) {
       try { sessionStorage.setItem(KEY, '1'); } catch {}
-      input.blur(); el.classList.add('open'); if (typeof startMusic === 'function') startMusic();
+      input.blur(); el.classList.add('open');
       setTimeout(() => el.remove(), 800);
     } else {
       tries++;
