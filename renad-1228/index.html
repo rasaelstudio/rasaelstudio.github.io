@@ -20,7 +20,7 @@
 html,body{min-height:100%}
 body{background:radial-gradient(ellipse 120% 80% at 50% 20%,var(--bg1) 0%,#F3D9D1 45%,var(--bg2) 100%) fixed;color:var(--ink);font-family:Amiri,serif;overflow-x:hidden}
 .petals{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.petals i:nth-child(3n+1){background:linear-gradient(135deg,#FFE27A,#F2B705)!important}.petals i:nth-child(3n+2){background:linear-gradient(135deg,#FF8A8A,#D7263D)!important}
+.petals i:nth-child(3n+1){background:linear-gradient(135deg,#FFE27A,#F2B705)!important}.petals i:nth-child(3n+2){background:linear-gradient(135deg,#FFE27A,#F2B705)!important}
 .petals i{position:absolute;top:-30px;width:12px;height:16px;border-radius:70% 10% 70% 10%;background:linear-gradient(135deg,#F2A7B5,#D9667F);opacity:.0;animation:fall linear infinite}
 @keyframes fall{0%{transform:translate(0,-20px) rotate(0);opacity:0}10%{opacity:.45}90%{opacity:.4}100%{transform:translate(60px,110vh) rotate(540deg);opacity:0}}
 
@@ -309,7 +309,7 @@ order.forEach(({ p: [x, y, s], i, special }, k) => {
   if (special) el('circle', { class: 'halo', r: 50, fill: 'url(#glow)' }, g);
   const h = el('g', { class: 'head' }, g);
   h.style.animationDelay = (special ? 2.4 : 1 + k * .1) + 's';
-  const MIX = ['#roseD','#sunF','#roseB','#roseY','#roseO','#roseD','#roseL','#sunF','#roseC','#roseY','#roseD','#roseO','#roseB','#roseL'];
+  const MIX = ['#roseD','#sunF','#sunF','#sunF','#sunF','#roseD','#roseD','#sunF','#sunF','#sunF','#sunF','#roseD','#roseD','#sunF'];
   el('use', { href: special ? '#sunF' : MIX[k], x: -35, y: -35, width: 70, height: 70 }, h);
   el('circle', { class: 'dot', cx: 0, cy: 27, r: 3.2, fill: '#FBF3E6', stroke: '#8A5C3B', 'stroke-width': '1' }, g);
   el('circle', { class: 'tapz', r: 32 }, g);
